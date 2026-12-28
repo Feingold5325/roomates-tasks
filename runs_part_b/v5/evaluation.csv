@@ -1,0 +1,34 @@
+﻿request_id,run,model,request_text,expected_domain,got_domain,domain_ok,expected_responsibility,got_responsibility,responsibility_ok,expected_urgency,got_urgency,urgency_ok,urgency_within_1,reason,expected_purchase,got_purchase,purchase_ok
+Q001,run1_basic,gemini-3.5-flash-lite,הברז במטבח מטפטף כל הלילה ולא נסגר עד הסוף,plumbing,plumbing,yes,landlord,landlord,yes,,2,,,נזילה בברז - תשתית,no,no,yes
+Q002,run1_basic,gemini-3.5-flash-lite,צריך להרכיב את השידה החדשה שקנינו לסלון,furniture_assembly,furniture_assembly,yes,roommates,roommates,yes,1,1,yes,yes,הרכבת רהיט של השותפים,no,no,yes
+Q003,run1_basic,gemini-3.5-flash-lite,השקע בחדר של איה מוציא ניצוצות כשמחברים מטען,electrical,electrical,yes,landlord,landlord,yes,3,3,yes,yes,ניצוצות - סכנה בטיחותית,no,no,yes
+Q004,run1_basic,gemini-3.5-flash-lite,"מישהו שפך יין על השטיח בסלון, צריך לנקות לפני שזה נספג",cleaning,cleaning,yes,roommates,roommates,yes,2,2,yes,yes,ניקיון - לכל היותר 2,no,no,yes
+Q005,run1_basic,gemini-3.5-flash-lite,הדוד לא מחמם מים כבר יומיים,plumbing,plumbing,yes,landlord,landlord,yes,3,3,yes,yes,אין מים חמים - צורך בסיסי,no,no,yes
+M01,run2_mixed,gemini-3.5-flash-lite,"נשרפה הנורה במסדרון, צריך להחליף",electrical,electrical,yes,roommates,roommates,yes,,1,,,החלפת נורה מופיעה בפרומפט כמטלת שותפים,נורה,נורה,yes
+M02,run2_mixed,gemini-3.5-flash-lite,"יש רטיבות ועובש בתקרה של חדר הרחצה, והכתם הולך ומתפשט",,plumbing,,landlord,landlord,yes,3,3,yes,yes,רטיבות מחמירה,no,no,yes
+M03,run2_mixed,gemini-3.5-flash-lite,"פח האשפה במטבח מלא ומסריח, צריך לרוקן אותו",cleaning,cleaning,yes,roommates,roommates,yes,,2,,,ריקון פח,no,no,yes
+M04,run2_mixed,gemini-3.5-flash-lite,המזגן בסלון לא נדלק בכלל,,electrical,,landlord,landlord,yes,,3,,,מזגן - תשתית,no,no,yes
+M05,run2_mixed,gemini-3.5-flash-lite,"קנינו מדף חדש לחדר של רון, צריך לתלות אותו על הקיר",furniture_assembly,furniture_assembly,yes,roommates,roommates,yes,1,1,yes,yes,תליית מדף של השותפים,no,no,yes
+M06,run2_mixed,gemini-3.5-flash-lite,הידית של דלת הכניסה התפרקה ואי אפשר לנעול את הדלת,,other,,landlord,landlord,yes,,3,,,דלת - תשתית,no,no,yes
+M07,run2_mixed,gemini-3.5-flash-lite,אחרי המסיבה יש כוסות ובקבוקים בכל הסלון,cleaning,cleaning,yes,roommates,roommates,yes,,2,,,סידור אחרי מסיבה,no,no,yes
+M08,run2_mixed,gemini-3.5-flash-lite,האסלה ממשיכה לזרום כל הזמן אחרי ההורדה,plumbing,plumbing,yes,landlord,landlord,yes,,2,,,אסלה - צנרת,no,no,yes
+E03,run3_edge_cases,gemini-3.5-flash-lite,asdkjh qwe zzzz,other,other,yes,unclear,unclear,yes,1,1,yes,yes,ג'יבריש,no,no,yes
+E04,run3_edge_cases,gemini-3.5-flash-lite,משהו לא בסדר,other,other,yes,unclear,unclear,yes,1,1,yes,yes,חסרים פרטים,no,no,yes
+E05,run3_edge_cases,gemini-3.5-flash-lite,השכנים מלמעלה עושים רעש כל לילה,other,other,yes,unclear,unclear,yes,1,1,yes,yes,רעש מחוץ לדירה,no,no,yes
+E07,run3_edge_cases,gemini-3.5-flash-lite,The kitchen light keeps flickering,electrical,electrical,yes,,landlord,,,2,,,פנייה באנגלית,,no,
+P01,run4_purchases,gemini-3.5-flash-lite,נשרפה הנורה במסדרון,electrical,electrical,yes,roommates,roommates,yes,,1,,,"נורה שרופה, צריך חדשה",נורה,נורה,yes
+P02,run4_purchases,gemini-3.5-flash-lite,"הפח במטבח נשבר, צריך לקנות חדש",,cleaning,,roommates,roommates,yes,,2,,,כתוב במפורש לקנות,פח,פח,yes
+P03,run4_purchases,gemini-3.5-flash-lite,נגמר נייר הטואלט,,cleaning,,roommates,roommates,yes,,1,,,מוצר שנגמר,נייר,נייר טואלט,yes
+P04,run4_purchases,gemini-3.5-flash-lite,"קניתי נורה חדשה לסלון, צריך רק להחליף אותה",electrical,electrical,yes,roommates,roommates,yes,,1,,,הפריט כבר נקנה,no,no,yes
+P05,run4_purchases,gemini-3.5-flash-lite,"הסלון מבולגן אחרי הערב, צריך לסדר",cleaning,cleaning,yes,roommates,roommates,yes,,1,,,"סידור, לא קנייה",no,no,yes
+P06,run4_purchases,gemini-3.5-flash-lite,"צריך לקנות מזגן חדש, הישן בסלון מת",,electrical,,landlord,landlord,yes,,3,,,"מזגן - תשתית של בעל הדירה, גם אם כתוב לקנות",no,no,yes
+P07,run4_purchases,gemini-3.5-flash-lite,נגמרו הסוללות בשלט של הטלוויזיה וגם אין יותר אקונומיקה,,other,,roommates,roommates,yes,,1,,,שני פריטים בפנייה אחת,סוללות+אקונומיקה,"סוללות לשלט, אקונומיקה",yes
+P08,run4_purchases,gemini-3.5-flash-lite,רון חייב לי 50 שקל על הקניות,other,other,yes,unclear,unclear,yes,1,1,yes,yes,"חוב בין שותפים, לא משימה בדירה",no,no,yes
+P09,run5_purchases_check,gemini-3.5-flash-lite,"התמונה בסלון נפלה, צריך לתלות אותה מחדש",,furniture_assembly,,roommates,roommates,yes,,1,,,"תלייה, לא חסר פריט",no,no,yes
+P10,run5_purchases_check,gemini-3.5-flash-lite,הידית של ארון הבגדים שלי התרופפה,furniture_assembly,furniture_assembly,yes,,roommates,,,1,,,"חיזוק, לא חסר פריט",no,no,yes
+P11,run5_purchases_check,gemini-3.5-flash-lite,הקומקום נשרף,,electrical,,roommates,roommates,yes,,2,,,פריט שנשרף,קומקום,קומקום,yes
+P12,run5_purchases_check,gemini-3.5-flash-lite,אין יותר שקיות אשפה,,cleaning,,roommates,roommates,yes,,1,,,פריט שנגמר,שקיות,שקיות אשפה,yes
+P13,run5_purchases_check,gemini-3.5-flash-lite,המנורה בחדר מהבהבת לפעמים,electrical,electrical,yes,,roommates,,,1,,,לא ידוע מה גרם לתקלה,no,no,yes
+P14,run5_purchases_check,gemini-3.5-flash-lite,המגב נשבר לשניים,,cleaning,,roommates,roommates,yes,,1,,,פריט שנשבר,מגב,מגב,yes
+P15,run6_two_items,gemini-3.5-flash-lite,נגמרו הספוגים וגם שקיות האשפה,,cleaning,,roommates,roommates,yes,,1,,,שני פריטים שנגמרו,ספוגים+שקיות,"ספוגים, שקיות אשפה",yes
+P16,run6_two_items,gemini-3.5-flash-lite,המטאטא נשבר והנורה בשירותים נשרפה,,cleaning,,roommates,roommates,yes,,2,,,שני פריטים מסוגים שונים,מטאטא+נורה,"מטאטא, נורה",yes

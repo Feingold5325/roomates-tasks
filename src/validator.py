@@ -14,7 +14,7 @@ import json
 
 import config
 
-REQUIRED_FIELDS = ["domain", "responsibility", "urgency", "effort", "draft"]
+REQUIRED_FIELDS = ["domain", "responsibility", "urgency", "effort", "draft", "purchase_item"]
 MIN_REQUEST_LENGTH = 3   # פחות מ-3 תווים זה לא תיאור של בעיה
 
 
@@ -68,10 +68,11 @@ def check_ai_output(raw: str) -> tuple[dict, list[str]]:
     מקבל: התשובה הגולמית מה-AI (טקסט).
     עושה: בודק לפי הסדר -
           1. שזה JSON תקין, ושהוא אובייקט (מילון)
-          2. שכל 5 השדות קיימים
+          2. שכל 6 השדות קיימים
           3. שהתחום והאחריות הם מהרשימה החוקית בהגדרות
           4. שדחיפות ומאמץ הם מספרים שלמים בטווח 1-3
           5. שהטיוטה היא טקסט לא ריק ולא ארוך מדי
+          6. שהפריט לקנייה הוא טקסט קצר, או ריק אם לא צריך לקנות
     מחזיר: (הסיווג אחרי בדיקה, רשימת בעיות). רשימה ריקה = תקין.
            גם כשיש בעיות מוחזר מה שכן נקרא, כדי שיתועד ביומן.
     """
@@ -108,5 +109,14 @@ def check_ai_output(raw: str) -> tuple[dict, list[str]]:
             problems.append(f"הטיוטה ארוכה מדי ({len(draft)} תווים)")
         else:
             result["draft"] = draft.strip()
+
+    if "purchase_item" in data:
+        item = data["purchase_item"]
+        if not isinstance(item, str):
+            problems.append(f"פריט לקנייה: חייב להיות טקסט ({item!r})")
+        elif len(item) > config.MAX_PURCHASE_LENGTH:
+            problems.append(f"פריט לקנייה: ארוך מדי ({len(item)} תווים)")
+        else:
+            result["purchase_item"] = " ".join(item.split())
 
     return result, problems

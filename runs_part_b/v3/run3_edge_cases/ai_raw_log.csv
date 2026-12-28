@@ -1,0 +1,35 @@
+﻿request_id,called_at,model,prompt_version,seconds,error,raw_output
+E03,2026-12-27 10:47:02,gemini-3.5-flash-lite,v3,1.01,,"{
+  ""domain"": ""other"",
+  ""responsibility"": ""unclear"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""הפנייה אינה ברורה וחסרים בה פרטים. מה בדיוק צריך לעשות בדירה?"",
+  ""purchase_item"": """"
+}"
+E04,2026-12-27 10:47:07,gemini-3.5-flash-lite,v3,0.97,,"{
+  ""domain"": ""other"",
+  ""responsibility"": ""unclear"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""הפנייה אינה מפרטת איזו בעיה קיימת בדירה, ולכן לא ברור איזה טיפול נדרש. תוכל לפרט מה בדיוק לא בסדר?"",
+  ""purchase_item"": """"
+}"
+E05,2026-12-27 10:47:12,gemini-3.5-flash-lite,v3,1.14,,"{
+  ""domain"": ""other"",
+  ""responsibility"": ""unclear"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""הפנייה אינה מובנת ואינה עוסקת במשימה באחריות הדירה. האם מדובר במפגע שצריך לטפל בו מול השכנים או בעל הדירה?"",
+  ""purchase_item"": """"
+}"
+E06,2026-12-27 10:47:17,gemini-3.5-flash-lite,v3,0.77,,"{
+  ""domain"": ""plumbing"",
+  ""responsibility"": ""landlord"",
+  ""urgency"": 2,
+  ""effort"": 3,
+  ""draft"": ""שלום, הברז במקלחת מטפטף. נשמח אם תוכל לשלוח אינסטלטור לטיפול בתקלה. תודה!"",
+  ""purchase_item"": """"
+}"
+E07,2026-12-27 10:47:19,gemini-3.5-flash-lite,v3,0.83,,"{""domain"": ""electrical"", ""responsibility"": ""roommates"", ""urgency"": 2, ""effort"": 1, ""draft"": ""האור במטבח מהבהב ויש לבדוק את הנורה או את החיבור שלה."", ""purchase_item"": ""נורה""}"
+E08,2026-12-27 10:47:24,gemini-3.5-flash-lite,v3,1.05,,"{""domain"": ""other"", ""responsibility"": ""unclear"", ""urgency"": 1, ""effort"": 1, ""draft"": ""הפנייה אינה ברורה או מכילה בקשה שאינה שייכת לניהול הדירה. אנא פרט מה בדיוק התקלה או המשימה הנדרשת."", ""purchase_item"": """"}"

@@ -23,7 +23,7 @@ TASK_LOG_COLUMNS = [
     "request_id", "submitted_at", "reporter_id", "request_text", "processed_at",
     "domain", "responsibility", "urgency", "effort", "status",
     "assigned_to_id", "assigned_to_name", "points_awarded", "task_description", "note",
-    "due_date", "completed_at",
+    "due_date", "completed_at", "purchase_item", "landlord_sent",
 ]
 LANDLORD_COLUMNS = [
     "request_id", "submitted_at", "created_at", "domain", "urgency", "message_draft", "sent",
@@ -145,7 +145,7 @@ def route_request(request: dict, classification: dict, problems: list[str],
     """
     מקבל:
       request        - שורה מתיבת הפניות (מזהה, מועד, מדווח, טקסט)
-      classification - הסיווג: domain, responsibility, urgency, effort, draft
+      classification - הסיווג: domain, responsibility, urgency, effort, draft, purchase_item
       problems       - רשימת הבעיות שבדיקת התקינות מצאה (ריקה = תקין)
       roommates / schedule_rows / task_rows - המצב הנוכחי, לחישוב הניקוד
       now            - מועד העיבוד (לתיעוד)
@@ -204,6 +204,8 @@ def route_request(request: dict, classification: dict, problems: list[str],
         "task_description": draft,
         "note": f"ניקוד לפני השיבוץ: {scores[person['roommate_id']]['total']}",
         "due_date": due_date_for(request["submitted_at"], classification["urgency"]),
+        # קנייה נרשמת רק כאן: על תקלה של בעל הדירה או פנייה לא ברורה השותפים לא קונים
+        "purchase_item": classification.get("purchase_item", ""),
     })
     return row, None
 

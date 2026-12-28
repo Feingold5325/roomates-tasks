@@ -1,0 +1,58 @@
+﻿request_id,called_at,model,prompt_version,seconds,error,raw_output
+P01,2026-12-27 10:51:28,gemini-3.5-flash-lite,v4,1.16,,"{
+  ""domain"": ""electrical"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""הנורה במסדרון נשרפה. צריך להחליף אותה בנורה חדשה."",
+  ""purchase_item"": ""נורה""
+}"
+P02,2026-12-27 10:51:33,gemini-3.5-flash-lite,v4,1.78,,"{
+  ""domain"": ""other"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 2,
+  ""effort"": 1,
+  ""draft"": ""הפח במטבח נשבר וצריך לקנות פח חדש למטבח."",
+  ""purchase_item"": ""פח""
+}"
+P03,2026-12-27 10:51:40,gemini-3.5-flash-lite,v4,2.9,,"{""domain"": ""cleaning"", ""responsibility"": ""roommates"", ""urgency"": 1, ""effort"": 1, ""draft"": ""נגמר נייר הטואלט בדירה. צריך לקנות נייר טואלט חדש."", ""purchase_item"": ""נייר טואלט""}"
+P04,2026-12-27 10:51:45,gemini-3.5-flash-lite,v4,1.2,,"{
+  ""domain"": ""electrical"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""יש להחליף את הנורה השרופה בסלון בנורה החדשה שנקנתה."",
+  ""purchase_item"": """"
+}"
+P05,2026-12-27 10:51:51,gemini-3.5-flash-lite,v4,1.37,,"{
+  ""domain"": ""cleaning"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""לסדר את הסלון ולארגן את מה שהתבלגן אחרי הערב."",
+  ""purchase_item"": """"
+}"
+P06,2026-12-27 10:51:56,gemini-3.5-flash-lite,v4,1.37,,"{
+  ""domain"": ""electrical"",
+  ""responsibility"": ""landlord"",
+  ""urgency"": 3,
+  ""effort"": 3,
+  ""draft"": ""שלום, המזגן בסלון אינו עובד ויש צורך להחליפו. נשמח אם תוכל לטפל בכך בהקדם. תודה!"",
+  ""purchase_item"": """"
+}"
+P07,2026-12-27 10:52:02,gemini-3.5-flash-lite,v4,1.38,,"{
+  ""domain"": ""other"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""נגמרו הסוללות בשלט של הטלוויזיה וגם חסרה אקונומיקה. צריך לקנות סוללות חדשות ואקונומיקה."",
+  ""purchase_item"": ""אקונומיקה""
+}"
+P08,2026-12-27 10:52:07,gemini-3.5-flash-lite,v4,1.33,,"{
+  ""domain"": ""other"",
+  ""responsibility"": ""unclear"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""הפנייה אינה מובנת ואינה עוסקת במשימה או בתקלה בדירה, אלא בעניין כספי בין שותפים. על איזה קניות מדובר והאם נדרשת פעולה מצד המערכת?"",
+  ""purchase_item"": """"
+}"

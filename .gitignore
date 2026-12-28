@@ -7,6 +7,9 @@ output/
 # Screenshots for the report appendix (show a personal email)
 docs/screenshots/
 
+# Teammates' report files used to build the merged team report (theirs, not for a public repo)
+docs/report/merged_src/
+
 # Local tool settings and Python cache
 .claude/
 __pycache__/

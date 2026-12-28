@@ -16,12 +16,12 @@ from datetime import datetime
 from pathlib import Path
 
 import config
-from src import ai_classifier, assignment, clock, rotation, storage, validator
+from src import ai_classifier, assignment, clock, rotation, storage, sync, validator
 
 AI_RAW_LOG_COLUMNS = [
     "request_id", "called_at", "model", "prompt_version", "seconds", "error", "raw_output",
 ]
-INBOX_COLUMNS = ["request_id", "submitted_at", "reporter_id", "request_text"]
+INBOX_COLUMNS = sync.INBOX_COLUMNS
 RUN_LOG_COLUMNS = [
     "run_at", "command", "source", "input_file", "output_dir", "note",
     "prompt_version", "models_used", "requests_in_file", "processed_now",
@@ -80,8 +80,9 @@ def add_request_to_inbox(reporter_id: str, text: str, inbox_file: Path = None) -
     """
     inbox_file = inbox_file or config.REQUESTS_INBOX_FILE
     rows = storage.read_csv(inbox_file)
-    numbers = [int(r["request_id"][1:]) for r in rows
-               if r["request_id"].startswith("Q") and r["request_id"][1:].isdigit()]
+    # גם מזהים שביומן המטלות: אחרי שחזור מהגיליון התיבה לבדה לא מכירה את כולם
+    taken = {r["request_id"] for r in rows} | sync.known_ids()
+    numbers = [int(i[1:]) for i in taken if i.startswith("Q") and i[1:].isdigit()]
     new_id = f"Q{max(numbers, default=0) + 1:03d}"
     rows.append({
         "request_id": new_id,
@@ -106,6 +107,7 @@ def cancel_request(request_id: str) -> None:
             r["note"] = f"בוטלה ידנית ({clock.now():%Y-%m-%d %H:%M}). {r['note']}"
     storage.write_csv(config.TASK_LOG_FILE, rows, assignment.TASK_LOG_COLUMNS)
     refresh_weekly_message()
+    sync.push_tasks()
 
 
 def mark_done(request_id: str) -> None:
@@ -121,6 +123,7 @@ def mark_done(request_id: str) -> None:
             r["completed_at"] = clock.now().strftime("%Y-%m-%d %H:%M")
     storage.write_csv(config.TASK_LOG_FILE, rows, assignment.TASK_LOG_COLUMNS)
     refresh_weekly_message()
+    sync.push_tasks()
 
 
 def tasks_of(roommate_id: str, day) -> dict:
@@ -128,11 +131,12 @@ def tasks_of(roommate_id: str, day) -> dict:
     מקבל: מזהה שותף ותאריך.
     עושה: אוסף את כל מה שעל השותף לעשות: התורנות של השבוע (אם פורסמה)
           ומשימות חד-פעמיות ששובצו לו ועוד לא בוצעו, ממוינות לפי תאריך יעד.
-    מחזיר: {"weekly": שורת התורנות או None, "open": [...], "done_recently": [...]}
+    מחזיר: {"weekly": [...], "open": [...], "done_recently": [...]}
+           (weekly היא רשימה, כי בדירה עם פחות שותפים ממטלות יש למישהו שתיים)
     """
     week = rotation.week_start_of(day).isoformat()
-    weekly = next((r for r in storage.read_csv(config.WEEKLY_SCHEDULE_FILE)
-                   if r["week_start"] == week and r["roommate_id"] == roommate_id), None)
+    weekly = [r for r in storage.read_csv(config.WEEKLY_SCHEDULE_FILE)
+              if r["week_start"] == week and r["roommate_id"] == roommate_id]
     mine = [r for r in storage.read_csv(config.TASK_LOG_FILE)
             if r["status"] == config.STATUS_ASSIGNED and r["assigned_to_id"] == roommate_id]
     open_tasks = sorted((r for r in mine if not r.get("completed_at")),
@@ -167,13 +171,21 @@ def mark_landlord_sent(request_id: str) -> None:
     """
     מקבל: מזהה פנייה שההודעה שלה לבעל הדירה נשלחה (השליחה עצמה ידנית).
     עושה: רושם בעמודה sent את התאריך במקום "no", כך שהיא יוצאת מהתזכורת.
+          אותו תאריך נרשם גם ביומן המטלות, כי ממנו משחזרים מהגיליון.
     """
+    today = clock.now().strftime("%Y-%m-%d")
     rows = storage.read_csv(config.LANDLORD_MESSAGES_FILE)
+    tasks = storage.read_csv(config.TASK_LOG_FILE)
     for r in rows:
         if r["request_id"] == request_id and r.get("sent", "no") in ("", "no"):
-            r["sent"] = clock.now().strftime("%Y-%m-%d")
+            r["sent"] = today
+            for t in tasks:
+                if t["request_id"] == request_id:
+                    t["landlord_sent"] = today
     storage.write_csv(config.LANDLORD_MESSAGES_FILE, rows, assignment.LANDLORD_COLUMNS)
+    storage.write_csv(config.TASK_LOG_FILE, tasks, assignment.TASK_LOG_COLUMNS)
     refresh_weekly_message()
+    sync.push_tasks()
 
 
 def group_message(day) -> str:
@@ -220,6 +232,7 @@ def run_weekly(day, source: str = "cli", note: str = "") -> list[dict]:
     append_run_log("weekly", source, {
         "inbox_file": f"week {rows[0]['week_start']}" if rows else "",
         "total_seconds": round(time.perf_counter() - start, 2)}, note)
+    sync.push_weeks()
     return rows
 
 
@@ -301,4 +314,5 @@ def run_requests(inbox_file: Path, force_ids: set | None = None,
     summary["models_used"] = sorted(models_used)
     summary["total_seconds"] = round(time.perf_counter() - start, 2)
     append_run_log("requests", source, summary, note)
+    sync.push_tasks()             # קורה רק באתר, וכשהגיליון המשותף מוגדר
     return summary

@@ -18,15 +18,16 @@ import pandas as pd
 import streamlit as st
 
 import config
-from src import clock, pipeline, rotation, storage
+from src import clock, pipeline, rotation, shared_sheet, storage, sync
 
 st.set_page_config(page_title="ניהול דירת שותפים", page_icon="🏠", layout="wide")
 
-# בענן (Streamlit Community Cloud) המפתח שמור ב-Secrets ולא בקובץ .env.
-# מעבירים אותו למשתנה הסביבה שהליבה קוראת - כך הליבה עצמה לא תלויה ב-Streamlit.
+# בענן (Streamlit Community Cloud) ההגדרות הסודיות שמורות ב-Secrets ולא בקובץ .env.
+# מעבירים אותן למשתני הסביבה שהליבה קוראת - כך הליבה עצמה לא תלויה ב-Streamlit.
 try:
-    if config.AI_API_KEY_ENV_VAR in st.secrets:
-        os.environ.setdefault(config.AI_API_KEY_ENV_VAR, st.secrets[config.AI_API_KEY_ENV_VAR])
+    for _name in (config.AI_API_KEY_ENV_VAR, config.SHEET_URL_ENV_VAR, config.SHEET_CODE_ENV_VAR):
+        if _name in st.secrets:
+            os.environ.setdefault(_name, st.secrets[_name])
 except Exception:      # במחשב מקומי אין קובץ secrets - המפתח נקרא מ-.env כרגיל
     pass
 
@@ -65,6 +66,21 @@ def load_table(path, columns: dict, labels: dict | None = None) -> pd.DataFrame 
     return df[[c for c in columns if c in df]].rename(columns=columns)
 
 
+# הגיליון המשותף (חלק ב): בכניסה הראשונה אחרי שהשרת עלה משחזרים ממנו את הנתונים.
+# בלי שחזור לא ממשיכים, כי פנייה חדשה הייתה מקבלת מספר שכבר תפוס בגיליון.
+use_sheet = shared_sheet.is_configured()
+if use_sheet:
+    try:
+        with st.spinner("טוען את נתוני הדירה..."):
+            _recompute = sync.open_page()
+    except shared_sheet.SheetError as e:
+        st.title("🏠 ניהול מטלות ותקלות בדירה")
+        st.error(f"לא הצלחנו לטעון את נתוני הדירה מהגיליון המשותף. {e}")
+        st.button("נסה שוב")
+        st.stop()
+    if _recompute:
+        pipeline.run_weekly(clock.today(), source="auto", note="התורנות הותאמה לדיירים שבגיליון")
+
 roommates = rotation.load_active_roommates()
 names = {r["roommate_id"]: r["name"] for r in roommates}
 
@@ -77,6 +93,8 @@ if not any(r["week_start"] == _this_week for r in storage.read_csv(config.WEEKLY
                         note="פרסום אוטומטי בכניסה הראשונה לשבוע")
 
 st.title("🏠 ניהול מטלות ותקלות בדירה")
+if use_sheet and sync.problem():
+    st.warning(f"יש תקלה מול הגיליון המשותף, והאתר ינסה שוב לבד. {sync.problem()}")
 
 tab_new, tab_mine, tab_week, tab_log, tab_landlord, tab_scores = st.tabs([
     "📝 פנייה חדשה", "👤 המשימות שלי", "📅 תורנות שבועית", "📋 תקלות ומטלות",
@@ -95,7 +113,9 @@ def result_messages(summary: dict) -> list[tuple[str, str]]:
     for r in summary["new_rows"]:
         if r["status"] == config.STATUS_ASSIGNED:
             out.append(("success", f"**{r['request_text']}** ← שובץ ל{r['assigned_to_name']}, "
-                                   f"יעד: {he_date(r['due_date'])}"))
+                                   f"יעד: {he_date(r['due_date'])}"
+                                   + (f". נוסף לרשימת הקניות: {r['purchase_item']}"
+                                      if use_sheet and r["purchase_item"] else "")))
         elif r["status"] == config.STATUS_LANDLORD:
             out.append(("info", f"**{r['request_text']}** ← תקלה של בעל הדירה. "
                                 "הוכנה הודעה בלשונית 'הודעות לבעל הדירה'."))
@@ -166,10 +186,10 @@ with tab_mine:
     mine = pipeline.tasks_of(me, today)
 
     st.markdown("#### 🧹 התורנות שלי השבוע")
-    if mine["weekly"]:
-        st.info(f"**{mine['weekly']['chore_name']}** - עד מוצאי שבת "
-                f"({rotation.week_range_text(mine['weekly']['week_start']).split('-')[1]})")
-    else:
+    for w in mine["weekly"]:
+        st.info(f"**{w['chore_name']}** - עד מוצאי שבת "
+                f"({rotation.week_range_text(w['week_start']).split('-')[1]})")
+    if not mine["weekly"]:
         st.caption("התורנות לשבוע הזה עוד לא פורסמה.")
 
     st.markdown("#### 📌 משימות פתוחות")
@@ -183,7 +203,9 @@ with tab_mine:
                 st.markdown(f"**{r['task_description'] or r['request_text']}**")
                 st.caption(f"{'⚠️ באיחור - ' if late else ''}יעד: {he_date(r['due_date'])} · "
                            f"דחיפות: {LEVELS_URGENCY.get(r['urgency'], '-')} · "
-                           f"דווח: {he_date(r['submitted_at'][:10])}")
+                           f"דווח: {he_date(r['submitted_at'][:10])}"
+                           + (f" · 🛒 לקנות: {r['purchase_item']}"
+                              if r.get("purchase_item") else ""))
             with c2:
                 if st.button("✔ בוצע", key=f"done_{r['request_id']}"):
                     pipeline.mark_done(r["request_id"])
@@ -258,8 +280,10 @@ with tab_week:
         for week_rows in weeks_ahead:
             label = rotation.week_range_text(week_rows[0]["week_start"])
             for r in week_rows:
-                table.setdefault(r["roommate_name"], {})[label] = r["chore_name"]
-        grid = pd.DataFrame.from_dict(table, orient="index").sort_index()
+                # עם פחות שותפים ממטלות, יש שבועות שבהם לשותף יש שתי מטלות
+                row = table.setdefault(r["roommate_name"], {})
+                row[label] = f"{row[label]} + {r['chore_name']}" if label in row else r["chore_name"]
+        grid = pd.DataFrame.from_dict(table, orient="index").sort_index().fillna("-")
         grid.insert(0, "שותף/ה", grid.index)
         show_rtl(grid)
         st.caption("לפי הסבב הקבוע. אם רשימת השותפים או המטלות משתנה, גם התחזית משתנה.")
@@ -311,6 +335,12 @@ with tab_log:
 # ---------------------------------------------------------------
 with tab_landlord:
     pending = pipeline.pending_landlord_messages()
+    home = sync.apartment()
+    phone, address = home.get(config.SHEET_APARTMENT_PHONE), home.get(config.SHEET_APARTMENT_ADDRESS)
+    if phone or address:
+        # המספר מוצג ולא מקושר לוואטסאפ: הדירות במאגר בדויות, והמספר עלול להיות של אדם אמיתי
+        st.info(" · ".join(filter(None, [f"הדירה: {address}" if address else "",
+                                         f"טלפון בעל הדירה: {phone}" if phone else ""])))
     st.markdown("#### 📨 ממתינות לשליחה")
     if not pending:
         st.caption("אין הודעות שממתינות לשליחה.")

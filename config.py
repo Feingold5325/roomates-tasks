@@ -29,6 +29,7 @@ REQUESTS_INBOX_FILE = DATA_DIR / "requests_inbox.csv"
 WEEKLY_SCHEDULE_FILE = OUTPUT_DIR / "weekly_schedule.csv"
 TASK_LOG_FILE = OUTPUT_DIR / "task_log.csv"
 LANDLORD_MESSAGES_FILE = OUTPUT_DIR / "landlord_messages.csv"
+SHEET_ROOMMATES_FILE = OUTPUT_DIR / "roommates_from_sheet.csv"   # הדיירים מהגיליון המשותף
 SCORES_FILE = OUTPUT_DIR / "scores.csv"
 RUN_LOG_FILE = OUTPUT_DIR / "run_log.csv"
 WEEKLY_MESSAGE_FILE = OUTPUT_DIR / "weekly_message.txt"   # הודעת התורנות לוואטסאפ
@@ -68,6 +69,8 @@ SCORE_MAX = 3
 
 # אורך מקסימלי לטיוטה שה-AI מנסח (הגנה מפני פלט חריג)
 MAX_DRAFT_LENGTH = 600
+# אורך מקסימלי לשם של פריט לקנייה (שם קצר, לא משפט)
+MAX_PURCHASE_LENGTH = 60
 
 # ---------------------------------------------------------------
 # 3. סטטוסים של פנייה ביומן המטלות
@@ -140,8 +143,34 @@ AI_FAILURE_NOTE_PREFIX = "קריאת ה-AI נכשלה"
 AI_PAUSE_BETWEEN_CALLS = 4
 
 # גרסת הפרומפט הפעילה. גרסאות קודמות נשמרות בתיקייה (נספח ג).
-PROMPT_VERSION = "v2"     # v1 נשמר להשוואה; השינויים מתועדים ב-prompts/CHANGELOG.md
+PROMPT_VERSION = "v5"     # הקודמות נשמרו להשוואה; השינויים מתועדים ב-prompts/CHANGELOG.md
 SYSTEM_PROMPT_FILE = PROMPTS_DIR / f"system_prompt_{PROMPT_VERSION}.txt"
 
 # יומן התשובות הגולמיות של ה-AI (לבקרת איכות ולנספח ב)
 AI_RAW_LOG_FILE = OUTPUT_DIR / "ai_raw_log.csv"
+
+# ---------------------------------------------------------------
+# 6. הגיליון המשותף (חלק ב) - ראו src/shared_sheet.py ו-src/sync.py
+# ---------------------------------------------------------------
+# הכתובת והקוד הסודי לא כתובים כאן, כי המאגר ציבורי: הם נקראים מ-.env,
+# או מ-Secrets באתר. כשהם לא מוגדרים, המערכת עובדת עם קבצים בלבד.
+SHEET_URL_ENV_VAR = "SHARED_SHEET_URL"
+SHEET_CODE_ENV_VAR = "SHARED_SHEET_CODE"
+
+# לשוניות שהמערכת קוראת
+SHEET_TAB_TENANTS = "דיירים"
+SHEET_TENANT_ID = "tenant_id"
+SHEET_TENANT_NAME = "name"
+SHEET_TAB_APARTMENT = "הדירה_שלנו"
+SHEET_APARTMENT_ADDRESS = "כתובת"
+SHEET_APARTMENT_PHONE = "טלפון בעל הדירה"
+# לשוניות שהמערכת כותבת (רק היא כותבת אליהן)
+SHEET_TAB_TASKS = "משימות"
+SHEET_TAB_PURCHASES = "קניות"
+SHEET_TAB_WEEKLY = "תורנות"
+
+SHEET_WEEKS_AHEAD = 8          # לכמה שבועות קדימה נכתבת התורנות, כולל השבוע הנוכחי
+SHEET_REFRESH_SECONDS = 60     # כל כמה זמן בודקים דיירים, או מנסים שוב כתיבה שנכשלה
+SHEET_TIMEOUT_SECONDS = 30
+SHEET_MAX_ATTEMPTS = 2
+SHEET_RETRY_WAIT_SECONDS = 2

@@ -1,0 +1,17 @@
+﻿request_id,called_at,model,prompt_version,seconds,error,raw_output
+P15,2026-12-27 10:57:51,gemini-3.5-flash-lite,v5,1.1,,"{
+  ""domain"": ""cleaning"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""נגמרו הספוגים ושקיות האשפה בדירה. יש לקנות חדשים ולהניח אותם במקומם."",
+  ""purchase_item"": ""ספוגים, שקיות אשפה""
+}"
+P16,2026-12-27 10:57:56,gemini-3.5-flash-lite,v5,0.95,,"{
+  ""domain"": ""cleaning"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 2,
+  ""effort"": 1,
+  ""draft"": ""המטאטא נשבר והנורה בשירותים נשרפה. צריך לקנות מטאטא חדש ונורה חדשה ולהחליף אותם."",
+  ""purchase_item"": ""מטאטא, נורה""
+}"

@@ -15,12 +15,12 @@ ai_classifier.py - הרכיב היחיד במערכת שמדבר עם מודל A
 """
 
 import json
-import os
 import time
 import urllib.error
 import urllib.request
 
 import config
+from src import settings
 
 
 def load_api_key() -> str:
@@ -29,12 +29,7 @@ def load_api_key() -> str:
     בקובץ .env שבתיקיית הפרויקט (שורה בצורה GEMINI_API_KEY=...).
     מחזיר את המפתח, או זורק שגיאה עם הסבר מה לעשות.
     """
-    key = os.environ.get(config.AI_API_KEY_ENV_VAR, "").strip()
-    if not key and config.ENV_FILE.exists():
-        for line in config.ENV_FILE.read_text(encoding="utf-8-sig").splitlines():
-            name, sep, value = line.partition("=")
-            if sep and name.strip() == config.AI_API_KEY_ENV_VAR:
-                key = value.strip().strip('"').strip("'")
+    key = settings.read_secret(config.AI_API_KEY_ENV_VAR)
     if not key:
         raise RuntimeError(
             f"לא נמצא מפתח API. צרו קובץ .env בתיקיית הפרויקט עם השורה "

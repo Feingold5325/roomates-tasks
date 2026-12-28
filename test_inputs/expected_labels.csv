@@ -1,18 +1,34 @@
-﻿request_id,expected_domain,expected_responsibility,expected_urgency,reason
-Q001,plumbing,landlord,,נזילה בברז - תשתית
-Q002,furniture_assembly,roommates,1,הרכבת רהיט של השותפים
-Q003,electrical,landlord,3,ניצוצות - סכנה בטיחותית
-Q004,cleaning,roommates,2,ניקיון - לכל היותר 2
-Q005,plumbing,landlord,3,אין מים חמים - צורך בסיסי
-M01,electrical,roommates,,החלפת נורה מופיעה בפרומפט כמטלת שותפים
-M02,,landlord,3,רטיבות מחמירה
-M03,cleaning,roommates,,ריקון פח
-M04,,landlord,,מזגן - תשתית
-M05,furniture_assembly,roommates,1,תליית מדף של השותפים
-M06,,landlord,,דלת - תשתית
-M07,cleaning,roommates,,סידור אחרי מסיבה
-M08,plumbing,landlord,,אסלה - צנרת
-E03,other,unclear,1,ג'יבריש
-E04,other,unclear,1,חסרים פרטים
-E05,other,unclear,1,רעש מחוץ לדירה
-E07,electrical,,,פנייה באנגלית
+﻿request_id,expected_domain,expected_responsibility,expected_urgency,expected_purchase,reason
+Q001,plumbing,landlord,,no,נזילה בברז - תשתית
+Q002,furniture_assembly,roommates,1,no,הרכבת רהיט של השותפים
+Q003,electrical,landlord,3,no,ניצוצות - סכנה בטיחותית
+Q004,cleaning,roommates,2,no,ניקיון - לכל היותר 2
+Q005,plumbing,landlord,3,no,אין מים חמים - צורך בסיסי
+M01,electrical,roommates,,נורה,החלפת נורה מופיעה בפרומפט כמטלת שותפים
+M02,,landlord,3,no,רטיבות מחמירה
+M03,cleaning,roommates,,no,ריקון פח
+M04,,landlord,,no,מזגן - תשתית
+M05,furniture_assembly,roommates,1,no,תליית מדף של השותפים
+M06,,landlord,,no,דלת - תשתית
+M07,cleaning,roommates,,no,סידור אחרי מסיבה
+M08,plumbing,landlord,,no,אסלה - צנרת
+E03,other,unclear,1,no,ג'יבריש
+E04,other,unclear,1,no,חסרים פרטים
+E05,other,unclear,1,no,רעש מחוץ לדירה
+E07,electrical,,,,פנייה באנגלית
+P01,electrical,roommates,,נורה,"נורה שרופה, צריך חדשה"
+P02,,roommates,,פח,כתוב במפורש לקנות
+P03,,roommates,,נייר,מוצר שנגמר
+P04,electrical,roommates,,no,הפריט כבר נקנה
+P05,cleaning,roommates,,no,"סידור, לא קנייה"
+P06,,landlord,,no,"מזגן - תשתית של בעל הדירה, גם אם כתוב לקנות"
+P07,,roommates,,סוללות+אקונומיקה,שני פריטים בפנייה אחת
+P08,other,unclear,1,no,"חוב בין שותפים, לא משימה בדירה"
+P09,,roommates,,no,"תלייה, לא חסר פריט"
+P10,furniture_assembly,,,no,"חיזוק, לא חסר פריט"
+P11,,roommates,,קומקום,פריט שנשרף
+P12,,roommates,,שקיות,פריט שנגמר
+P13,electrical,,,no,לא ידוע מה גרם לתקלה
+P14,,roommates,,מגב,פריט שנשבר
+P15,,roommates,,ספוגים+שקיות,שני פריטים שנגמרו
+P16,,roommates,,מטאטא+נורה,שני פריטים מסוגים שונים

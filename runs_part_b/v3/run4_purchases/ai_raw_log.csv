@@ -1,0 +1,37 @@
+﻿request_id,called_at,model,prompt_version,seconds,error,raw_output
+P01,2026-12-27 10:47:25,gemini-3.5-flash-lite,v3,0.89,,"{
+  ""domain"": ""electrical"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""נשרפה הנורה במסדרון. צריך לקנות נורה חדשה ולהחליף אותה."",
+  ""purchase_item"": ""נורה""
+}"
+P02,2026-12-27 10:47:31,gemini-3.5-flash-lite,v3,1.61,,"{
+  ""domain"": ""other"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 2,
+  ""effort"": 1,
+  ""draft"": ""הפח במטבח נשבר וצריך לקנות פח חדש במקומו. נא לרכוש פח חדש בהקדם האפשרי."",
+  ""purchase_item"": ""פח מטבח""
+}"
+P03,2026-12-27 10:47:36,gemini-3.5-flash-lite,v3,1.33,,"{""domain"": ""cleaning"", ""responsibility"": ""roommates"", ""urgency"": 1, ""effort"": 1, ""draft"": ""נגמר נייר הטואלט בשירותים. צריך לקנות נייר טואלט חדש ולדאוג למלאי."", ""purchase_item"": ""נייר טואלט""}"
+P04,2026-12-27 10:47:41,gemini-3.5-flash-lite,v3,1.11,,"{
+  ""domain"": ""electrical"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""נרכשה נורה חדשה לסלון ויש להחליף אותה בגוף התאורה."",
+  ""purchase_item"": """"
+}"
+P05,2026-12-27 10:47:47,gemini-3.5-flash-lite,v3,1.4,,"{""domain"": ""cleaning"", ""responsibility"": ""roommates"", ""urgency"": 1, ""effort"": 1, ""draft"": ""הסלון מבולגן אחרי הערב וצריך לסדר אותו. נא לאסוף את כל הדברים למקומם ולהחזיר את הסדר לחדר."", ""purchase_item"": """"}"
+P06,2026-12-27 10:47:52,gemini-3.5-flash-lite,v3,1.32,,"{""domain"": ""electrical"", ""responsibility"": ""landlord"", ""urgency"": 3, ""effort"": 3, ""draft"": ""שלום, המזגן בסלון אינו פועל כלל ונראה שצריך להחליפו. נשמח אם תוכל לטפל בכך בהקדם. תודה!"", ""purchase_item"": """"}"
+P07,2026-12-27 10:48:08,gemini-3.5-flash-lite,v3,11.43,,"{
+  ""domain"": ""other"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""צריך לקנות סוללות לשלט של הטלוויזיה ואקונומיקה לניקיון."",
+  ""purchase_item"": ""סוללות ואקונומיקה""
+}"
+P08,2026-12-27 10:48:14,gemini-3.5-flash-lite,v3,2.11,,"{""domain"": ""other"", ""responsibility"": ""unclear"", ""urgency"": 1, ""effort"": 1, ""draft"": ""הפנייה אינה ברורה ואינה עוסקת במשימה לטיפול בדירה. האם מדובר בהוצאה משותפת שצריך לעדכן עליה את שאר השותפים?"", ""purchase_item"": """"}"

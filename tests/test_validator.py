@@ -7,10 +7,11 @@
 import json
 import unittest
 
+import config
 from src import validator
 
 GOOD = {"domain": "plumbing", "responsibility": "landlord",
-        "urgency": 2, "effort": 1, "draft": "שלום, הברז במטבח מטפטף."}
+        "urgency": 2, "effort": 1, "draft": "שלום, הברז במטבח מטפטף.", "purchase_item": ""}
 
 
 def raw(**changes):
@@ -70,6 +71,15 @@ class TestAiOutput(unittest.TestCase):
     def test_empty_or_long_draft(self):
         self.assertTrue(validator.check_ai_output(raw(draft="  "))[1])
         self.assertTrue(validator.check_ai_output(raw(draft="א" * 1000))[1])
+
+    def test_purchase_item(self):
+        """פרומפט v3 ומעלה: ריק הוא תקין (אין מה לקנות), אבל השדה חייב להופיע."""
+        for item, expected in (("", ""), ("נורה", "נורה"), ("  פח \n מטבח ", "פח מטבח")):
+            result, problems = validator.check_ai_output(raw(purchase_item=item))
+            self.assertEqual((result["purchase_item"], problems), (expected, []))
+        for bad in (..., None, True, 3, ["נורה"], "א" * (config.MAX_PURCHASE_LENGTH + 1)):
+            _, problems = validator.check_ai_output(raw(purchase_item=bad))
+            self.assertTrue(problems, f"הערך {bad!r} היה אמור להיכשל")
 
 
 class TestRequestInput(unittest.TestCase):

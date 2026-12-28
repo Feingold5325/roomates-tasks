@@ -1,0 +1,7 @@
+﻿request_id,submitted_at,reporter_id,request_text,processed_at,domain,responsibility,urgency,effort,status,assigned_to_id,assigned_to_name,points_awarded,task_description,note,due_date,completed_at,purchase_item,landlord_sent
+P09,2026-12-27 11:00,R1,"התמונה בסלון נפלה, צריך לתלות אותה מחדש",2026-12-27 10:52:36,furniture_assembly,roommates,1,1,assigned_to_roommate,R1,עידו,1,התמונה בסלון נפלה ויש לתלות אותה מחדש על הקיר.,ניקוד לפני השיבוץ: 0,2027-01-03,,,
+P10,2026-12-27 11:05,R2,הידית של ארון הבגדים שלי התרופפה,2026-12-27 10:52:36,furniture_assembly,roommates,1,1,assigned_to_roommate,R2,רון,1,הידית של ארון הבגדים התרופפה ויש לחזק אותה.,ניקוד לפני השיבוץ: 0,2027-01-03,,,
+P11,2026-12-27 11:10,R3,הקומקום נשרף,2026-12-27 10:52:36,electrical,roommates,2,1,assigned_to_roommate,R3,נעם,1,הקומקום נשרף וצריך לקנות קומקום חדש.,ניקוד לפני השיבוץ: 0,2026-12-30,,קומקום,
+P12,2026-12-27 11:15,R4,אין יותר שקיות אשפה,2026-12-27 10:52:36,cleaning,roommates,1,1,assigned_to_roommate,R4,איה,1,נגמרו שקיות האשפה בדירה. צריך לקנות שקיות אשפה חדשות.,ניקוד לפני השיבוץ: 0,2027-01-03,,שקיות אשפה,
+P13,2026-12-27 11:20,R5,המנורה בחדר מהבהבת לפעמים,2026-12-27 10:52:36,electrical,roommates,1,1,assigned_to_roommate,R5,אופיר,1,המנורה בחדר מהבהבת ולפעמים צריך להחליף את הנורה. מומלץ לבדוק אם צריך להחליף נורה חדשה.,ניקוד לפני השיבוץ: 0,2027-01-03,,,
+P14,2026-12-27 11:25,R1,המגב נשבר לשניים,2026-12-27 10:52:36,cleaning,roommates,1,1,assigned_to_roommate,R1,עידו,1,המגב נשבר ויצא מכלל שימוש. צריך לקנות מגב חדש לדירה.,ניקוד לפני השיבוץ: 1,2027-01-03,,מגב,

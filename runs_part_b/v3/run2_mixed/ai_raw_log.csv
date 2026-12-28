@@ -1,0 +1,37 @@
+﻿request_id,called_at,model,prompt_version,seconds,error,raw_output
+M01,2026-12-27 10:46:19,gemini-3.5-flash-lite,v3,3.26,,"{""domain"": ""electrical"", ""responsibility"": ""roommates"", ""urgency"": 1, ""effort"": 1, ""draft"": ""נשרפה הנורה במסדרון וצריך להחליף אותה בחדשה."", ""purchase_item"": ""נורה""}"
+M02,2026-12-27 10:46:25,gemini-3.5-flash-lite,v3,1.72,,"{""domain"": ""plumbing"", ""responsibility"": ""landlord"", ""urgency"": 3, ""effort"": 3, ""draft"": ""שלום, יש רטיבות ועובש בתקרה של חדר הרחצה והכתם הולך ומתפשט. נשמח אם תוכל לשלוח בעל מקצוע לבדיקה ותיקון בהקדם. תודה!"", ""purchase_item"": """"}"
+M03,2026-12-27 10:46:31,gemini-3.5-flash-lite,v3,2.11,,"{""domain"": ""cleaning"", ""responsibility"": ""roommates"", ""urgency"": 2, ""effort"": 1, ""draft"": ""פח האשפה במטבח מלא ומסריח. צריך לרוקן אותו ולהוציא את האשפה החוצה."", ""purchase_item"": """"}"
+M04,2026-12-27 10:46:36,gemini-3.5-flash-lite,v3,1.68,,"{
+  ""domain"": ""electrical"",
+  ""responsibility"": ""landlord"",
+  ""urgency"": 3,
+  ""effort"": 3,
+  ""draft"": ""שלום, המזגן בסלון לא נדלק בכלל. נשמח אם תוכל לשלוח טכנאי לבדוק את התקלה בהקדם. תודה!"",
+  ""purchase_item"": """"
+}"
+M05,2026-12-27 10:46:42,gemini-3.5-flash-lite,v3,1.16,,"{
+  ""domain"": ""furniture_assembly"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 2,
+  ""draft"": ""לקנות ברגים ודיבלים מתאימים ולתלות את המדף החדש על הקיר."",
+  ""purchase_item"": ""ברגים ודיבלים""
+}"
+M06,2026-12-27 10:46:47,gemini-3.5-flash-lite,v3,1.13,,"{
+  ""domain"": ""furniture_assembly"",
+  ""responsibility"": ""landlord"",
+  ""urgency"": 3,
+  ""effort"": 3,
+  ""draft"": ""שלום, הידית של דלת הכניסה התפרקה ואי אפשר לנעול את הדלת. מדובר בבעיית בטיחות ואבטחה, ונשמח אם תוכל לשלוח איש מקצוע לתיקון בהקדם האפשרי. תודה!"",
+  ""purchase_item"": """"
+}"
+M07,2026-12-27 10:46:52,gemini-3.5-flash-lite,v3,1.06,,"{""domain"": ""cleaning"", ""responsibility"": ""roommates"", ""urgency"": 2, ""effort"": 1, ""draft"": ""יש לאסוף את כל הכוסות והבקבוקים שהושארו בסלון אחרי המסיבה ולפנות אותם."", ""purchase_item"": """"}"
+M08,2026-12-27 10:46:57,gemini-3.5-flash-lite,v3,0.96,,"{
+  ""domain"": ""plumbing"",
+  ""responsibility"": ""landlord"",
+  ""urgency"": 3,
+  ""effort"": 3,
+  ""draft"": ""שלום, האסלה ממשיכה לזרום בלי הפסקה אחרי ההורדה. נשמח אם תוכל לשלוח אינסטלטור לתיקון הבעיה בהקדם."",
+  ""purchase_item"": """"
+}"

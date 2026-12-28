@@ -1,0 +1,42 @@
+﻿request_id,called_at,model,prompt_version,seconds,error,raw_output
+P09,2026-12-27 10:52:08,gemini-3.5-flash-lite,v4,0.97,,"{
+  ""domain"": ""furniture_assembly"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""התמונה בסלון נפלה ויש לתלות אותה מחדש על הקיר."",
+  ""purchase_item"": """"
+}"
+P10,2026-12-27 10:52:13,gemini-3.5-flash-lite,v4,1.22,,"{
+  ""domain"": ""furniture_assembly"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""הידית של ארון הבגדים התרופפה ויש לחזק אותה."",
+  ""purchase_item"": """"
+}"
+P11,2026-12-27 10:52:19,gemini-3.5-flash-lite,v4,1.49,,"{""domain"": ""electrical"", ""responsibility"": ""roommates"", ""urgency"": 2, ""effort"": 1, ""draft"": ""הקומקום נשרף וצריך לקנות קומקום חדש."", ""purchase_item"": ""קומקום""}"
+P12,2026-12-27 10:52:25,gemini-3.5-flash-lite,v4,1.87,,"{
+  ""domain"": ""cleaning"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""נגמרו שקיות האשפה בדירה. צריך לקנות שקיות אשפה חדשות."",
+  ""purchase_item"": ""שקיות אשפה""
+}"
+P13,2026-12-27 10:52:31,gemini-3.5-flash-lite,v4,1.87,,"{
+  ""domain"": ""electrical"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""המנורה בחדר מהבהבת ולפעמים צריך להחליף את הנורה. מומלץ לבדוק אם צריך להחליף נורה חדשה."",
+  ""purchase_item"": """"
+}"
+P14,2026-12-27 10:52:36,gemini-3.5-flash-lite,v4,0.8,,"{
+  ""domain"": ""cleaning"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 1,
+  ""draft"": ""המגב נשבר ויצא מכלל שימוש. צריך לקנות מגב חדש לדירה."",
+  ""purchase_item"": ""מגב""
+}"

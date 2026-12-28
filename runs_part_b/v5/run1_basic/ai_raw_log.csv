@@ -1,0 +1,34 @@
+﻿request_id,called_at,model,prompt_version,seconds,error,raw_output
+Q001,2026-12-27 10:54:57,gemini-3.5-flash-lite,v5,1.4,,"{""domain"": ""plumbing"", ""responsibility"": ""landlord"", ""urgency"": 2, ""effort"": 3, ""draft"": ""שלום, הברז במטבח מטפטף כל הלילה ואינו נסגר עד הסוף. נשמח אם תוכל לשלוח אינסטלטור לטיפול בתקלה בהקדם. תודה!"", ""purchase_item"": """"}"
+Q002,2026-12-27 10:55:03,gemini-3.5-flash-lite,v5,1.74,,"{
+  ""domain"": ""furniture_assembly"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 1,
+  ""effort"": 2,
+  ""draft"": ""יש להרכיב את השידה החדשה שנקנתה לסלון. מומלץ לתאם זמן פנוי ולבצע את ההרכבה בימים הקרובים."",
+  ""purchase_item"": """"
+}"
+Q003,2026-12-27 10:55:08,gemini-3.5-flash-lite,v5,1.2,,"{
+  ""domain"": ""electrical"",
+  ""responsibility"": ""landlord"",
+  ""urgency"": 3,
+  ""effort"": 3,
+  ""draft"": ""שלום, השקע בחדר מוציא ניצוצות כשמחברים אליו מטען. מדובר בסכנה בטיחותית ונשמח אם תוכל לשלוח חשמלאי בהקדם. תודה!"",
+  ""purchase_item"": """"
+}"
+Q004,2026-12-27 10:55:15,gemini-3.5-flash-lite,v5,2.8,,"{
+  ""domain"": ""cleaning"",
+  ""responsibility"": ""roommates"",
+  ""urgency"": 2,
+  ""effort"": 1,
+  ""draft"": ""מישהו שפך יין על השטיח בסלון, ויש לנקות את הכתם בהקדם לפני שייכנס לעומק הסיבים. נשמח שמי שפנוי יטפל בכך."",
+  ""purchase_item"": """"
+}"
+Q005,2026-12-27 10:55:19,gemini-3.5-flash-lite,v5,0.91,,"{
+  ""domain"": ""plumbing"",
+  ""responsibility"": ""landlord"",
+  ""urgency"": 3,
+  ""effort"": 3,
+  ""draft"": ""שלום, הדוד לא מחמם מים כבר יומיים. נשמח אם תוכל לשלוח איש מקצוע לבדיקה ותיקון בהקדם. תודה!"",
+  ""purchase_item"": """"
+}"
