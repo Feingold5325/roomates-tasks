@@ -41,6 +41,8 @@ st.markdown("""
   [data-testid="stSelectboxVirtualDropdown"], [role="listbox"], [role="option"]
       { direction: rtl; text-align: right; }
   [data-testid="stDataFrame"] { direction: ltr; }
+  [data-testid="stTable"] table { direction: rtl; }
+  [data-testid="stTable"] th, [data-testid="stTable"] td { text-align: right !important; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -189,8 +191,8 @@ with tab_mine:
     for w in mine["weekly"]:
         st.info(f"**{w['chore_name']}** - עד מוצאי שבת "
                 f"({rotation.week_range_text(w['week_start']).split('-')[1]})")
-    if not mine["weekly"]:
-        st.caption("התורנות לשבוע הזה עוד לא פורסמה.")
+    if not mine["weekly"]:      # התורנות כבר פורסמה למעלה, אז זה קורה רק כשיש יותר דיירים ממטלות
+        st.caption("אין לך מטלה קבועה השבוע.")
 
     st.markdown("#### 📌 משימות פתוחות")
     if not mine["open"]:
@@ -276,16 +278,18 @@ with tab_week:
     st.markdown("#### 🗓️ מתי התור שלי? (4 השבועות הקרובים)")
     try:
         weeks_ahead = rotation.preview_weeks(this_week, 4)
-        table = {}
+        # לפי מזהה ולא לפי שם, וכולל מי שאין לו מטלה בארבעת השבועות האלה
+        table = {rid: {} for rid in sorted(names, key=names.get)}
         for week_rows in weeks_ahead:
             label = rotation.week_range_text(week_rows[0]["week_start"])
             for r in week_rows:
                 # עם פחות שותפים ממטלות, יש שבועות שבהם לשותף יש שתי מטלות
-                row = table.setdefault(r["roommate_name"], {})
+                row = table[r["roommate_id"]]
                 row[label] = f"{row[label]} + {r['chore_name']}" if label in row else r["chore_name"]
-        grid = pd.DataFrame.from_dict(table, orient="index").sort_index().fillna("-")
-        grid.insert(0, "שותף/ה", grid.index)
-        show_rtl(grid)
+        labels = [rotation.week_range_text(week_rows[0]["week_start"]) for week_rows in weeks_ahead]
+        grid = pd.DataFrame(list(table.values()), columns=labels).fillna("-")
+        grid.index = pd.Index([names[rid] for rid in table], name="שותף/ה")
+        st.table(grid)       # שוברת שורות, כדי ששתי מטלות באותו שבוע לא ידחקו את השם מהמסך
         st.caption("לפי הסבב הקבוע. אם רשימת השותפים או המטלות משתנה, גם התחזית משתנה.")
     except ValueError as e:
         st.error(str(e))

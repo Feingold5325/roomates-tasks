@@ -3,13 +3,17 @@
 הרצה:  python -m unittest discover tests -v
 """
 
+import logging
 import os
 import shutil
 import sys
 import tempfile
 import unittest
+from datetime import timedelta
 from pathlib import Path
 from unittest import mock
+
+from streamlit.testing.v1 import AppTest
 
 import config
 from src import assignment, clock, pipeline, rotation, shared_sheet, storage, sync
@@ -161,6 +165,65 @@ class TestTenantsAndWeeks(SheetCase):
         self.open_site()
         counts = [len(pipeline.tasks_of(t, clock.today())["weekly"]) for t in ("T1", "T2", "T3")]
         self.assertEqual(sorted(counts), [1, 2, 2])
+
+    def set_tenants(self, n):
+        self.sheet.tabs["דיירים"][:] = [{"tenant_id": f"T{i}", "name": f"דייר {i}"}
+                                        for i in range(1, n + 1)]
+
+    def test_rotation_works_for_1_to_12_tenants(self):
+        """כל מטלה משובצת בכל שבוע, ואחרי n שבועות כל דייר עשה כל מטלה פעם אחת."""
+        chores = {c["chore_id"] for c in rotation.load_chores()}
+        for n in range(1, 13):
+            with self.subTest(tenants=n):
+                self.set_tenants(n)
+                self.open_site()
+                rows = self.sheet.tabs["תורנות"]
+                self.assertEqual(len(rows), len(chores) * config.SHEET_WEEKS_AHEAD)
+                for week in {r["week_start"] for r in rows}:
+                    self.assertEqual({r["chore_id"] for r in rows if r["week_start"] == week}, chores)
+                turns = [(r["roommate_id"], r["chore_id"])
+                         for week in rotation.preview_weeks(clock.today(), n) for r in week]
+                self.assertEqual(sorted(turns), sorted((f"T{i}", c) for i in range(1, n + 1)
+                                                       for c in chores))
+                a = self.send("הסלון מבולגן", ai())
+                self.assertIn(self.tab("משימות")[a]["assigned_to_id"],
+                              {f"T{i}" for i in range(1, n + 1)})
+
+    def test_from_5_tenants_to_2(self):
+        """מי שירד מהרשימה יוצא מהתורנות ומהניקוד. המשימות והשבועות שעברו נשארים על שמו."""
+        self.set_tenants(5)
+        self.open_site()
+        last_week = [dict(r, week_start=(rotation.week_start_of(clock.today())
+                                         - timedelta(weeks=1)).isoformat())
+                     for r in storage.read_csv(config.WEEKLY_SCHEDULE_FILE)]
+        this_week = storage.read_csv(config.WEEKLY_SCHEDULE_FILE)
+        storage.write_csv(config.WEEKLY_SCHEDULE_FILE, last_week + this_week,
+                          rotation.SCHEDULE_COLUMNS)
+        a = self.send("הסלון מבולגן", ai())
+        self.assertEqual(self.tab("משימות")[a]["assigned_to_id"], "T4")    # הכי מעט נקודות
+        self.set_tenants(2)
+        self.open_site()
+        self.assertEqual({r["roommate_id"] for r in self.sheet.tabs["תורנות"]}, {"T1", "T2"})
+        self.assertEqual({r["roommate_id"] for r in storage.read_csv(config.SCORES_FILE)},
+                         {"T1", "T2"})
+        self.assertEqual([r for r in storage.read_csv(config.WEEKLY_SCHEDULE_FILE)
+                          if r["week_start"] == last_week[0]["week_start"]], last_week)
+        self.assertEqual(self.tab("משימות")[a]["assigned_to_id"], "T4")
+        b = self.send("עוד פנייה", ai())
+        self.assertIn(self.tab("משימות")[b]["assigned_to_id"], {"T1", "T2"})
+
+    def test_site_when_there_are_more_tenants_than_chores(self):
+        """מי שאין לו מטלה השבוע רואה את זה, והוא מופיע בטבלת השבועות הקרובים."""
+        logging.disable(logging.WARNING)            # אזהרות של Streamlit שלא קשורות לבדיקה
+        self.addCleanup(logging.disable, logging.NOTSET)
+        self.set_tenants(12)
+        app = AppTest.from_file(str(config.BASE_DIR / "app.py"), default_timeout=60).run()
+        self.assertFalse(app.exception)
+        self.assertEqual(len(app.table[0].value), 12)
+        busy = {r["roommate_id"] for r in storage.read_csv(config.WEEKLY_SCHEDULE_FILE)}
+        free = next(f"T{i}" for i in range(1, 13) if f"T{i}" not in busy)
+        app.selectbox(key="me").set_value(free).run()
+        self.assertIn("אין לך מטלה קבועה השבוע.", [c.value for c in app.caption])
 
     def test_tenant_change_updates_the_rotation(self):
         self.open_site()
