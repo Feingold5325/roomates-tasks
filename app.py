@@ -166,7 +166,7 @@ with tab_new:
         else:
             # הטריגר הוא שליחת הטופס: שומרים לתיבה ומפעילים מיד את הצינור
             pipeline.add_request_to_inbox(reporter, text)
-            with st.spinner("הפנייה התקבלה ומטופלת עכשיו... (עד דקה)"):
+            with st.spinner("הפנייה התקבלה ומטופלת עכשיו... (בדרך כלל כמה שניות, לפעמים עד שתי דקות)"):
                 run_and_remember(rewrite_text=text)
 
     # פניות שנתקעו (למשל השרת של ה-AI היה עמוס) - אפשר לנסות שוב ידנית

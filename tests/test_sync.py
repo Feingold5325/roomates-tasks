@@ -9,7 +9,7 @@ import shutil
 import sys
 import tempfile
 import unittest
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -191,6 +191,10 @@ class TestTenantsAndWeeks(SheetCase):
 
     def test_from_5_tenants_to_2(self):
         """מי שירד מהרשימה יוצא מהתורנות ומהניקוד. המשימות והשבועות שעברו נשארים על שמו."""
+        # תאריך קבוע: בשבוע שבין שני חודשים הניקוד מתאפס, והשיבוץ הצפוי היה משתנה
+        frozen = mock.patch.object(clock, "now", lambda: datetime(2026, 12, 30, 12, 0))
+        frozen.start()
+        self.addCleanup(frozen.stop)
         self.set_tenants(5)
         self.open_site()
         last_week = [dict(r, week_start=(rotation.week_start_of(clock.today())
@@ -259,6 +263,36 @@ class TestPushing(SheetCase):
         self.send("הסלון מבולגן", ai())
         self.assertEqual(list(self.tab("קניות")), [a])
         self.assertEqual(self.tab("קניות")[a]["item"], "נורה")
+
+    def test_every_item_gets_its_own_row(self):
+        self.open_site()
+        a = self.send("נגמר נייר האלומיניום וגם אין סבון ידיים",
+                      ai(item="נייר אלומיניום, סבון ידיים"))
+        b = self.send("נשרפה נורה", ai(item="נורה"))
+        items = {k: r["item"] for k, r in self.tab("קניות").items()}
+        self.assertEqual(items, {a: "נייר אלומיניום", f"{a}-2": "סבון ידיים", b: "נורה"})
+        pipeline.mark_done(a)
+        done = {k: bool(r["completed_at"]) for k, r in self.tab("קניות").items()}
+        self.assertEqual(done, {a: True, f"{a}-2": True, b: False})
+        self.new_server()
+        self.open_site()
+        self.assertEqual(self.send("נגמר הסבון", ai(item="סבון")), "Q003")
+        self.assertEqual(len(self.tab("קניות")), 4)
+
+    def test_split_items(self):
+        for text, expected in [("נורה", ["נורה"]), ("", []), (" , ", []),
+                               ("חלב, ביצים,לחם", ["חלב", "ביצים", "לחם"]),
+                               ("קולה 1,5 ליטר, מים", ["קולה 1,5 ליטר", "מים"]),
+                               ("סבון, סבון", ["סבון"])]:
+            self.assertEqual(sync.split_items(text), expected)
+
+    def test_row_written_before_the_split_is_replaced(self):
+        self.open_site()
+        a = self.send("נגמר נייר האלומיניום וגם אין סבון ידיים",
+                      ai(item="נייר אלומיניום, סבון ידיים"))
+        self.sheet.tabs["קניות"][:] = [{**self.tab("קניות")[a], "item": "נייר אלומיניום, סבון ידיים"}]
+        sync.push_tasks()
+        self.assertEqual([r["item"] for r in self.sheet.tabs["קניות"]], ["נייר אלומיניום", "סבון ידיים"])
 
     def test_other_columns_in_the_sheet_are_kept(self):
         """תהליך 1 יכול לסמן ליד הפריט שהוא נקנה, והעדכון שלנו לא מוחק את זה."""

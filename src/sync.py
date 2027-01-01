@@ -195,16 +195,28 @@ def _landlord_row(task: dict) -> dict:
 # ---------------------------------------------------------------
 # כתיבה לגיליון
 # ---------------------------------------------------------------
+def split_items(text: str) -> list[str]:
+    """
+    'נייר אלומיניום, סבון ידיים' -> ['נייר אלומיניום', 'סבון ידיים'].
+    פסיק בין שתי ספרות (1,5 ליטר) הוא חלק מהפריט ולא מפריד.
+    """
+    parts = (p.strip() for p in re.split(r"(?<!\d),|,(?!\d)", text or ""))
+    return list(dict.fromkeys(p for p in parts if p))
+
+
 def purchase_rows(task_rows: list[dict]) -> list[dict]:
     """
     מקבל: שורות יומן המטלות.
-    מחזיר: שורות ללשונית הקניות - רק משימות ששובצו לשותף ושצריך לקנות בשבילן משהו.
+    מחזיר: שורות ללשונית הקניות - שורה לכל פריט, כי תהליך הקניות מוסיף כל שורה
+           לרשימה כמוצר אחד. רק משימות ששובצו לשותף ושצריך לקנות בשבילן משהו.
+           המזהה חייב להיות ייחודי: הפריט הראשון שומר על מזהה הפנייה (Q001),
+           והבאים מקבלים מספר (Q001-2, Q001-3).
     """
-    return [{"request_id": r["request_id"], "item": r["purchase_item"],
+    return [{"request_id": r["request_id"] + (f"-{n}" if n > 1 else ""), "item": item,
              "added_at": r["processed_at"], "assigned_to_id": r["assigned_to_id"],
              "assigned_to_name": r["assigned_to_name"], "completed_at": r.get("completed_at", "")}
-            for r in task_rows
-            if r["status"] == config.STATUS_ASSIGNED and r.get("purchase_item")]
+            for r in task_rows if r["status"] == config.STATUS_ASSIGNED
+            for n, item in enumerate(split_items(r.get("purchase_item", "")), start=1)]
 
 
 def push_tasks() -> None:
